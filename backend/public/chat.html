@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SereneTalk Cafe ☕</title>
+  <link rel="stylesheet" href="css/chat.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+
+<body>
+
+<button onclick="toggleTheme()" class="theme-btn">🌙 / ☀</button>
+
+<div class="chat-container">
+
+  <div class="chat-header">
+    ☕ SereneTalk Café — Soft Conversations
+  </div>
+
+  <div class="chat-box" id="chat-box">
+    <!-- Messages will appear here -->
+  </div>
+
+  <div class="chat-input">
+    <input type="text" id="messageInput" placeholder="Share your thoughts...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+</div>
+
+<script>
+const socket = io();
+let username;
+
+// Generate Calm Cafe Username
+const adjectives = ["Soft","Warm","Gentle","Quiet","Cozy","Calm","SlowBrew"];
+const drinks = ["Latte","Mocha","Cocoa","Matcha","Chai","Espresso","HerbalTea"];
+
+function generateUsername() {
+  const adj = adjectives[Math.floor(Math.random()*adjectives.length)];
+  const drink = drinks[Math.floor(Math.random()*drinks.length)];
+  const num = Math.floor(Math.random()*90)+10;
+  return `${adj}${drink}${num}`;
+}
+
+if(!sessionStorage.getItem("sereneUser")){
+  sessionStorage.setItem("sereneUser", generateUsername());
+}
+username = sessionStorage.getItem("sereneUser");
+
+function sendMessage() {
+  const msg = document.getElementById("messageInput").value;
+  if(msg.trim()==="") return;
+  
+  socket.emit("sendMessage", {
+    user: username,
+    text: msg
+  });
+
+  document.getElementById("messageInput").value = "";
+}
+
+socket.on("receiveMessage", (data) => {
+  const box = document.getElementById("chat-box");
+  const bubble = document.createElement("div");
+  bubble.className = data.user === username ? "bubble user" : "bubble";
+  
+  bubble.innerHTML = `<strong>${data.user}:</strong> ${data.text}`;
+  box.appendChild(bubble);
+  box.scrollTop = box.scrollHeight;
+});
+
+// Theme Toggle
+function toggleTheme(){ document.body.classList.toggle("dark-mode"); }
+</script>
+
+
+</body>
+</html>

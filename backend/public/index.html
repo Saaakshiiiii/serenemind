@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login - SereneMind</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="pastel">
+
+<div class="login-box">
+    <h1>🌸 SereneMind</h1>
+    <p>Your calm digital diary & safe support space.</p>
+
+    <form id="loginForm">
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+    </form>
+
+    <p>Don't have an account? <a href="register.html">Signup</a></p>
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+    });
+
+    const data = await res.json();
+
+    if (res.ok) {
+        alert("Login Success");
+        window.location.href = "/dashboard.html";
+    } else {
+        alert(data.message || "Login failed");
+    }
+});
+</script>
+
+</body>
+</html>

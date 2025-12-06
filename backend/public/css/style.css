@@ -1,0 +1,99 @@
+/* GLOBAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+}
+
+/* LOGIN PAGE */
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg,#ffd6e8,#fdf2ff,#d8f8ff);
+}
+
+.login-card {
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(13px);
+  padding: 40px;
+  width: 380px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.login-title {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.login-subtitle {
+  margin-bottom: 18px;
+  opacity: 0.8;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+}
+
+.login-btn {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  color: white;
+  font-size: 16px;
+}
+
+/* THEMES */
+.royal-theme.login-page {
+  background: linear-gradient(135deg,#001437,#001e4e,#00346d);
+}
+.royal-theme .login-btn { background:#e9c46a; color:#000; }
+
+.mint-theme.login-page {
+  background: linear-gradient(135deg,#01281b,#03563a,#2fbf8f);
+}
+.mint-theme .login-btn { background:#4ef1b9; color:#003323; }
+
+.pookie-theme.login-page {
+  background: linear-gradient(140deg,#ff5c7a,#ff9fb5,#ffe3f0);
+}
+.pookie-theme .login-btn { background:#ff3b6b; color:white; }
+
+/* Theme Switch Buttons */
+.theme-switch {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.theme-switch button {
+  font-size: 18px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: none;
+  background: #ffffffaa;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.theme-switch button:hover {
+  transform: scale(1.2);
+}

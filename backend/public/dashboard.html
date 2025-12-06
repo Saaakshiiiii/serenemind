@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard • SereneMind</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-page royal-theme">
+
+  <!-- Theme emojis in top-right -->
+  <div class="theme-switch">
+    <button onclick="setTheme('royal')">👑</button>
+    <button onclick="setTheme('mint')">🍃</button>
+    <button onclick="setTheme('pookie')">💗</button>
+  </div>
+
+  <div class="dashboard-header">
+    <div class="dashboard-heading">Welcome to SereneMind 🌸</div>
+    <div class="dashboard-sub">Your Daily Diary • Your Safe Café Space ☕</div>
+  </div>
+
+  <div class="feature-container">
+
+    <div class="feature-card">
+      <h2>Can we talk?</h2>
+      <p>Soft conversations with people feeling the same.</p>
+      <button onclick="window.location.href='chat.html'">Enter Chat</button>
+    </div>
+
+    <div class="feature-card">
+      <h2>📔 Personal Diary</h2>
+      <p>Write privately. Express safely. No judgment.</p>
+      <button onclick="window.location.href='history.html'">Write Diary</button>
+    </div>
+
+    <div class="feature-card">
+      <h2>✨ Comfort Mode</h2>
+      <p>Calm background + text + music.</p>
+      <button onclick="alert('Feature coming soon!')">Enter Calm Space</button>
+    </div>
+
+  </div>
+
+  <script>
+    function applyTheme(theme) {
+      const body = document.body;
+      body.classList.remove("royal-theme", "mint-theme", "pookie-theme");
+      body.classList.add(theme + "-theme");
+      localStorage.setItem("serenemindTheme", theme);
+    }
+
+    function setTheme(theme) {
+      applyTheme(theme);
+    }
+
+    // Load saved theme on refresh
+    window.addEventListener("load", () => {
+      const saved = localStorage.getItem("serenemindTheme") || "royal";
+      applyTheme(saved);
+    });
+  </script>
+
+</body>
+</html>

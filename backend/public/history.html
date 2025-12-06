@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mood History - SereneMind</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<button onclick="toggleTheme()" class="theme-btn">🌓</button>
+
+<div class="container">
+  <h2>Your Mood History 🧾</h2>
+  
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Mood</th>
+        <th>Note</th>
+      </tr>
+    </thead>
+    <tbody id="historyTable"></tbody>
+  </table>
+
+  <button onclick="downloadPDF()">Download Report</button>
+
+  <p><a href="dashboard.html">⬅ Back to Dashboard</a></p>
+</div>
+
+<script>
+function toggleTheme(){ document.body.classList.toggle("dark-mode"); }
+</script>
+<script src="js/history.js"></script>
+</body>
+</html>

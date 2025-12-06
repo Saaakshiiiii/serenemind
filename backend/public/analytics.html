@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mood Analytics - SereneMind</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<button onclick="toggleTheme()" class="theme-btn">🌓</button>
+
+<div class="container">
+  <h2>Mood Analytics 📊</h2>
+
+  <canvas id="moodChart" width="300" height="200"></canvas>
+
+  <p><a href="dashboard.html">⬅ Back to Dashboard</a></p>
+</div>
+
+<script>
+function toggleTheme(){ document.body.classList.toggle("dark-mode"); }
+</script>
+<script src="js/analytics.js"></script>
+</body>
+</html>
